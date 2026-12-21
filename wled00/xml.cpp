@@ -208,6 +208,11 @@ void getSettingsJS(byte subPage, Print& settingsScript)
   if (subPage <0 || subPage >SUBPAGE_LAST) return;
   char nS[32];
 
+  // identify the controller on every settings page (useful with several controllers open in different tabs)
+  settingsScript.print("showDevName(\"");
+  printEscapedString(settingsScript, serverDescription);
+  settingsScript.print("\");");
+
   if (subPage == SUBPAGE_MENU)
   {
   #ifdef WLED_DISABLE_2D // include only if 2D is not compiled in
