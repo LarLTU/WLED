@@ -174,18 +174,19 @@ function esc(s)     { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<
 // URL sanitizer – blocks javascript: and data: URIs, use for externally supplied URLs for some basic safety
 function safeUrl(u) { return /^https?:\/\//.test(u) ? u : '#'; }
 function B()          { window.open(getURL("/settings"),"_self"); }
-// show which controller this settings page belongs to (name + address), called from /settings/s.js
+// show controller name and address on top of the page and in the tab title (from /settings/s.js, update.htm)
 function showDevName(name) {
-	let host = location.protocol == 'file:' ? locip : location.host; // device address, also behind a reverse proxy
+	let host = location.protocol == 'file:' ? locip : location.host; // not locip: it may contain a reverse proxy path
 	let label = gId('devName');
+	// create the label only once: GetV() can run several times per page (fetchPinInfo() loads s.js?p=11)
 	if (!label) {
 		let parent = gEBCN('toprow')[0] || d.body; // sticky top bar keeps the label visible while scrolling
 		label = cE('div');
 		label.id = 'devName';
 		parent.insertBefore(label, parent.firstChild);
-		if (name) d.title += ' - ' + name; // only once, GetV() can run more than once per page (e.g. fetchPinInfo() loads s.js?p=11)
+		if (name) d.title += ' - ' + name;
 	}
-	label.textContent = [name, host].filter(Boolean).join(' \u00b7 '); // middle dot; textContent: name is user-supplied
+	label.textContent = [name, host].filter(Boolean).join(' \u00b7 '); // middle dot; name is user-supplied
 }
 var timeout;
 function showToast(text, error = false) {

@@ -66,14 +66,15 @@ button:hover, .btn:hover{
   background-color:#222;
   z-index:1;
 }
+/* controller name and address, added by showDevName() in common.js */
 #devName {
-  color: #aaa;
-  font-size: 13px;
-  line-height: 24px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  padding: 0 8px;
+	color: #aaa;
+	font-size: 13px;
+	line-height: 24px;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding: 0 8px;
 }
 .lnk {
   border: 0;
