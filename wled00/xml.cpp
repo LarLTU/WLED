@@ -209,7 +209,7 @@ void getSettingsJS(byte subPage, Print& settingsScript)
   char nS[32];
 
   // identify the controller on every settings page (useful with several controllers open in different tabs)
-  settingsScript.print("showDevName(\"");
+  settingsScript.print("if(typeof showDevName==='function')showDevName(\"");  // guard: a stale cached common.js must not break GetV()
   printEscapedString(settingsScript, serverDescription);
   settingsScript.print("\");");
 
