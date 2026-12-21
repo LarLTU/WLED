@@ -183,9 +183,9 @@ function showDevName(name) {
 		label = cE('div');
 		label.id = 'devName';
 		parent.insertBefore(label, parent.firstChild);
-		d.title += ' - ' + name; // only once, GetV() may run again after saving
+		if (name) d.title += ' - ' + name; // only once, GetV() can run more than once per page (e.g. fetchPinInfo() loads s.js?p=11)
 	}
-	label.textContent = host ? name + ' · ' + host : name; // textContent: name is user-supplied
+	label.textContent = [name, host].filter(Boolean).join(' \u00b7 '); // middle dot; textContent: name is user-supplied
 }
 var timeout;
 function showToast(text, error = false) {

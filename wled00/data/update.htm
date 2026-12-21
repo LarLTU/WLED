@@ -24,6 +24,7 @@
 				.then(response => response.json())
 				.then(data => {
 					deviceInfo = data;
+					showDevName(data.name); // identify the controller
 					document.querySelector('.installed-version').textContent = `${data.brand} ${data.ver} (${data.vid})`;
 					const repoUrl = data.repo && data.repo !== "unknown" ? "https://github.com/" + data.repo + "/releases/latest" : null;
 					document.querySelector('.release-name').textContent = data.release;
