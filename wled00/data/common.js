@@ -174,6 +174,19 @@ function esc(s)     { return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<
 // URL sanitizer – blocks javascript: and data: URIs, use for externally supplied URLs for some basic safety
 function safeUrl(u) { return /^https?:\/\//.test(u) ? u : '#'; }
 function B()          { window.open(getURL("/settings"),"_self"); }
+// show which controller this settings page belongs to (name + address), called from /settings/s.js
+function showDevName(name) {
+	let host = location.protocol == 'file:' ? locip : location.host; // device address, also behind a reverse proxy
+	let label = gId('devName');
+	if (!label) {
+		let parent = gEBCN('toprow')[0] || d.body; // sticky top bar keeps the label visible while scrolling
+		label = cE('div');
+		label.id = 'devName';
+		parent.insertBefore(label, parent.firstChild);
+		d.title += ' - ' + name; // only once, GetV() may run again after saving
+	}
+	label.textContent = host ? name + ' · ' + host : name; // textContent: name is user-supplied
+}
 var timeout;
 function showToast(text, error = false) {
 	var x = gId("toast");
