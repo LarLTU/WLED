@@ -187,7 +187,7 @@ function showDevName(name) {
 		parent.insertBefore(label, parent.firstChild);
 		if (name) d.title += ' - ' + name;
 	}
-	label.textContent = [name, host].filter(Boolean).join(' \u00b7 '); // middle dot; name is user-supplied
+	label.textContent = [name, host].filter(Boolean).join(' | '); // textContent: name is user-supplied
 }
 var timeout;
 function showToast(text, error = false) {
