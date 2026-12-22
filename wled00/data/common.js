@@ -17,7 +17,8 @@ var loc = false, locip, locproto = "http:";
 			'color:#fff;font:bold 11px/24px Helvetica,Verdana,sans-serif;letter-spacing:.5px;'+
 			'text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;'+
 			'padding:0 6px;box-sizing:border-box;z-index:20000;text-shadow:0 1px 2px #000;}'+
-			'body{padding-top:24px !important;}';
+			'body{padding-top:24px !important;}'+
+			'.toprow{top:24px !important;}'; // keep sticky settings top bars below the banner while scrolling
 		d.head.appendChild(css);
 		var b = cE('div');
 		b.id = 'devBanner';
